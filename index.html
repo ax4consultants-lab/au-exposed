@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU Exposed — breach × Australian licence registers</title>
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --line:#30363d; --acc:#3fb950; --acc2:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:920px; margin:0 auto; padding:48px 22px 80px; }
+  header.top { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-size:42px; line-height:1.1; margin:40px 0 8px; letter-spacing:-.02em; }
+  h1 span { color:var(--acc2); }
+  .lead { font-size:19px; color:var(--fg); max-width:760px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:36px 0; }
+  .stat { border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .stat b { display:block; font-size:28px; }
+  .stat small { color:var(--muted); }
+  h2 { margin-top:48px; font-size:22px; border-top:1px solid var(--line); padding-top:28px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  .tag { display:inline-block; padding:1px 7px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:12px; }
+  .cta { margin-top:44px; border:1px solid var(--acc); border-radius:10px; padding:22px; }
+  .cta b { color:var(--acc); }
+  a { color:var(--acc2); }
+  footer { margin-top:56px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><span>AX4 OSINT</span><span>au-exposed · 31 Dec 2026</span></header>
+
+  <h1>AU <span>Exposed</span></h1>
+  <p class="lead">Who out of Australia's <b>1.05 million</b> licensed entities is already in breach data —
+  the cross-match of public state licence registers against HIBP, ransomware leak sites and dark-web forum listings.</p>
+
+  <div class="stats">
+    <div class="stat"><b>1,046,732</b><small>licence records (QLD · NSW · VIC · SA)</small></div>
+    <div class="stat"><b>1,067</b><small>HIBP breaches matched against</small></div>
+    <div class="stat"><b>201</b><small>ransomware victims, 24–29 Dec</small></div>
+    <div class="stat"><b>43</b><small>candidate matches (39 entities)</small></div>
+  </div>
+
+  <h2>What this is</h2>
+  <p>Australia's licence registers are public but split across a dozen state portals and none of them join to
+  anything. We compiled them into one database and ran a resolver bridge (ABN Lookup → ABN → QBCC licensed
+  contractors) against the breach flow: Have I Been Pwned titles, ransomware victims, and breach listings on
+  the dark-web boards.</p>
+
+  <h2>What we hold</h2>
+  <table>
+    <tr><th>Register</th><th>Records</th><th>Vintage</th></tr>
+    <tr><td>QLD QBCC licensed contractors</td><td>227,704</td><td>current</td></tr>
+    <tr><td>QLD pool safety register</td><td>562,771</td><td>current</td></tr>
+    <tr><td>QLD environmental authorities</td><td>15,309</td><td>current</td></tr>
+    <tr><td>VIC liquor (lib_licences)</td><td>19,826</td><td>current</td></tr>
+    <tr><td>NSW liquor</td><td>19,231</td><td>current</td></tr>
+    <tr><td>SA occupational licences</td><td>194,620</td><td>Sep 2018</td></tr>
+    <tr><td>SA liquor &amp; gaming</td><td>6,736</td><td>Sep 2018</td></tr>
+  </table>
+
+  <h2>What the sample turn says (30 Dec 2026)</h2>
+  <ul>
+    <li><b>HIBP, Australia:</b> Canva (137,272,116 accounts, 2019) · Ticketek (17,643,173, 2024).</li>
+    <li><b>Ransomware, 24–29 Dec (201 victims):</b> 3 Australian — QuickFee (Syntax), Blue Stone
+      (thegentlemen), Mantina Quarries (incransom).</li>
+    <li><b>Dark-web boards (top 140, DarkForums):</b> only two AU items — "Australia phone leads" and
+      "Binance Australia data". AU is thin in the firehose.</li>
+    <li><b>Resolver pass:</b> 1,244 breach/ransom entity names → ABN Lookup → 43 candidate ABN hits against
+      the 59,206 QBCC ABNs (39 entities; top candidate: Cushman &amp; Wakefield Pty Ltd).</li>
+  </ul>
+
+  <h2>How the join works</h2>
+  <p class="mono">breach name → ABN Lookup (abr.business.gov.au public search) → ABN → QBCC register ABN (59,206)
+  → registered entity + licence details</p>
+  <p>Name-only matching gave junk (1 exact hit in 150k). The ABN bridge is the resolver; every candidate is
+  flagged strong/weak on name similarity and still needs a human check before it goes in a brief.</p>
+
+  <div class="cta">
+    <b>The product — AU Breach Exposure Brief, $250.</b><br>
+    A one-off risk profile for a named Australian entity: licence status, registered details, and every
+    breach/ransomware sighting we can find. Want the full register export or a brief on a specific entity?
+    Open an issue on <a href="https://github.com/ax4consultants-lab/au-exposed">the repo</a>.
+  </div>
+
+  <footer>
+    Sources: data.qld.gov.au · data.nsw.gov.au · discover.data.vic.gov.au · data.sa.gov.au · haveibeenpwned.com ·
+    abr.business.gov.au · public ransomware leak-site feeds.<br>
+    Sample data only — candidates are provisional. Built by AX4 OSINT, 31 Dec 2026.
+  </footer>
+</div>
+</body>
+</html>
